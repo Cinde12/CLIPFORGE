@@ -62,8 +62,8 @@ type Page = 'Dashboard' | 'New project' | 'My clips' | 'Templates' | 'Brand kit'
 const API_BASE =
   process.env.NEXT_PUBLIC_CLIPFORGE_API ||
   (typeof window !== 'undefined'
-    ? `http://${window.location.hostname}:8000`
-    : (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://127.0.0.1:8000"));
+    ? "https://awokahh-clipforge-backend.hf.space"
+    : "https://awokahh-clipforge-backend.hf.space");
 
 const MODES = [
   { id: 'quick', title: 'Auto Highlight', desc: 'Deteksi momen terbaik otomatis', icon: Zap },
