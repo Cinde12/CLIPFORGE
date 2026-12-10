@@ -905,7 +905,7 @@ export default function NleVideoEditor({
       const validRawId = [videoId, String(activeClip?.video_id || ""), rawUrlTail].find((v) => v && v !== "latest_clip" && v !== "latest_raw") || "latest_raw";
       const exportTargetId = sourceMode === "ai_clip" ? "latest_clip" : validRawId;
       const sortedSegs = [...segments].sort((a, b) => a.timelineStart - b.timelineStart);
-      const res = await fetch(`${typeof window !== "undefined" ? "https://awokahh-clipforge-backend.hf.space" : "https://awokahh-clipforge-backend.hf.space"}/api/nle/export`, {
+      const res = await fetch(`${typeof window !== "undefined" ? (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://127.0.0.1:8000") : (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://127.0.0.1:8000")}/api/nle/export`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           video_id: exportTargetId,
@@ -928,7 +928,7 @@ export default function NleVideoEditor({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.detail || "Gagal export MP4");
-      setDownloadUrl(data.download_url.startsWith("http") ? data.download_url : `${typeof window !== "undefined" ? "https://awokahh-clipforge-backend.hf.space" : "https://awokahh-clipforge-backend.hf.space"}${data.download_url}`);
+      setDownloadUrl(data.download_url.startsWith("http") ? data.download_url : `${typeof window !== "undefined" ? (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://127.0.0.1:8000") : (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://127.0.0.1:8000")}${data.download_url}`);
       setExportMsg("Export MP4 selesai!");
     } catch (err: any) { setExportMsg(err?.message || "Gagal render MP4."); }
     finally { setExporting(false); }

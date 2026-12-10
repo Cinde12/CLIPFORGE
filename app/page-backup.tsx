@@ -7,7 +7,7 @@ import { Activity, ArrowRight, Bell, Check, ChevronDown, CircleHelp, Clapperboar
 type VideoMeta = { title:string; author:string; authorUrl:string; thumbnailUrl:string; provider:string; metadataSource:string };
 type Clip = { id:number; title:string; start:number; end:number; score:number; reason:string; };
 type Page = 'Dashboard'|'New project'|'My clips'|'Templates'|'Brand kit'|'Settings'|'Editor';
-const API_BASE = process.env.NEXT_PUBLIC_CLIPFORGE_API || "https://awokahh-clipforge-backend.hf.space";
+const API_BASE = process.env.NEXT_PUBLIC_CLIPFORGE_API || (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://127.0.0.1:8000");
 const modes = [
   {id:'quick',title:'Quick Process',desc:'Biarkan AI memilih momen terbaik secara otomatis.',icon:Zap},
   {id:'manual',title:'Manual Setup',desc:'Atur durasi, jumlah klip, dan preferensi sendiri.',icon:Settings2},
